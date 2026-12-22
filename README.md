@@ -11,6 +11,7 @@
   <img src="https://img.shields.io/badge/Google_Gemini-2.5_Flash-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini" />
   <img src="https://img.shields.io/badge/FAISS-Vector_Search-00A884?style=for-the-badge" alt="FAISS" />
   <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License" />
 </p>
 
 **HireLens AI** helps **HR recruiters, hiring managers, staffing agencies, and college placement cells** automate end-to-end screening—from refining job descriptions and ranking bulk resumes to decoding recorded interviews—using the **Google Gemini API Free Tier** (`google-genai`) and **FAISS**.
@@ -132,3 +133,8 @@ docker run -p 8080:8080 -e GEMINI_API_KEY="your_key_here" hirelens-ai
 ## Security & Privacy Notes
 - **Free-Tier Data Usage:** Requests on the Gemini API Free Tier may be used by Google to improve models. Use HireLens AI with synthetic/demo resumes for portfolios and campus demos—switch to a paid billing tier or local LLM before handling confidential candidate PII.
 - **No Secrets Committed:** `.env` is gitignored; API keys and SMTP credentials are never hardcoded.
+
+---
+
+## License
+Distributed under the **MIT License**. See [LICENSE](LICENSE) for details.
