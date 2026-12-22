@@ -1,0 +1,28 @@
+# Environment variables
+.env
+*.env
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Generated app outputs
+output.txt
+output_org.txt
+source_code/output.txt
+source_code/output_org.txt
+candidate_evaluation_feedback.txt
+*.csv
+temp/
+tmp/
+.streamlit/secrets.toml
+
+# Local media assets
+Docs_App_Demo/
+
+# OS
+.DS_Store
+Thumbs.db
