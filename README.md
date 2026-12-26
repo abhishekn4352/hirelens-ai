@@ -1,9 +1,10 @@
 <p align="center">
-  <img src="source_code/assets/hirelens_banner.png" alt="HireLens AI" width="660" />
+  <img src="source_code/assets/parkhi_banner.png" alt="Parkhi" width="660" />
 </p>
 
-<h1 align="center">HireLens AI</h1>
-<p align="center"><strong>AI-Powered Recruitment & Interview Intelligence Platform</strong></p>
+<h1 align="center">Parkhi</h1>
+<p align="center"><strong>Judge talent, not keywords.</strong></p>
+<p align="center"><em>पारखी — someone who can judge real quality.</em></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
@@ -14,7 +15,7 @@
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License" />
 </p>
 
-**HireLens AI** helps **HR recruiters, hiring managers, staffing agencies, and college placement cells** automate end-to-end screening—from refining job descriptions and ranking bulk resumes to decoding recorded interviews—using the **Google Gemini API Free Tier** (`google-genai`) and **FAISS**.
+**Parkhi** helps **HR recruiters, hiring managers, staffing agencies, and college placement cells** evaluate talent beyond keyword stuffing—from refining job descriptions and ranking bulk resumes to decoding recorded interviews—using the **Google Gemini API Free Tier** (`google-genai`) and **FAISS**.
 
 ---
 
@@ -64,7 +65,7 @@ flowchart LR
 ## Project Structure
 
 ```text
-hirelens-ai/
+parkhi/
 ├── .env.example              # Environment variable template
 ├── .gitignore                # Protects .env, .venv, generated outputs, large binaries
 ├── Dockerfile                # Root container build
@@ -77,7 +78,7 @@ hirelens-ai/
     ├── requirements.txt      # Minimal modern dependencies (13 packages)
     ├── Dockerfile
     ├── packages.txt
-    └── assets/               # HireLens AI logo & README banner
+    └── assets/               # Parkhi logo & README banner
 ```
 
 ---
@@ -87,8 +88,8 @@ hirelens-ai/
 ### Local (Windows PowerShell)
 ```powershell
 # 1. Clone the repository
-git clone https://github.com/abhishekn4352/hirelens-ai.git
-cd hirelens-ai
+git clone https://github.com/abhishekn4352/parkhi.git
+cd parkhi
 
 # 2. Create and activate virtual environment
 python -m venv .venv
@@ -107,8 +108,8 @@ streamlit run source_code\app.py
 
 ### Docker
 ```bash
-docker build -t hirelens-ai .
-docker run -p 8080:8080 -e GEMINI_API_KEY="your_key_here" hirelens-ai
+docker build -t parkhi .
+docker run -p 8080:8080 -e GEMINI_API_KEY="your_key_here" parkhi
 ```
 
 ### Streamlit Community Cloud (Free Deploy)
@@ -131,7 +132,7 @@ docker run -p 8080:8080 -e GEMINI_API_KEY="your_key_here" hirelens-ai
 ---
 
 ## Security & Privacy Notes
-- **Free-Tier Data Usage:** Requests on the Gemini API Free Tier may be used by Google to improve models. Use HireLens AI with synthetic/demo resumes for portfolios and campus demos—switch to a paid billing tier or local LLM before handling confidential candidate PII.
+- **Free-Tier Data Usage:** Requests on the Gemini API Free Tier may be used by Google to improve models. Use Parkhi with synthetic/demo resumes for portfolios and campus demos—switch to a paid billing tier or local LLM before handling confidential candidate PII.
 - **No Secrets Committed:** `.env` is gitignored; API keys and SMTP credentials are never hardcoded.
 
 ---

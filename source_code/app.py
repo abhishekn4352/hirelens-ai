@@ -1,4 +1,4 @@
-"""HireLens AI — AI-Powered Recruitment & Interview Intelligence.
+"""Parkhi — Judge talent, not keywords.
 
 Five end-to-end HR automation modules:
 1. Job Description Evaluation & Enhancement
@@ -63,7 +63,12 @@ UPLOAD_TYPES = [ext.lstrip(".") for ext in SUPPORTED_EXTENSIONS]
 # ---------------------------------------------------------------------------
 # Page Configuration & Styling
 # ---------------------------------------------------------------------------
-st.set_page_config(page_title="HireLens AI", page_icon="🔍", layout="wide")
+ICON_PATH = APP_DIR / "assets" / "parkhi_icon.png"
+st.set_page_config(
+    page_title="Parkhi",
+    page_icon=str(ICON_PATH) if ICON_PATH.exists() else "💎",
+    layout="wide",
+)
 
 st.markdown(
     """
@@ -141,11 +146,11 @@ def _render_skill_chips(skills: List[str], css_class: str) -> None:
 # Sidebar
 # ---------------------------------------------------------------------------
 with st.sidebar:
-    logo_path = APP_DIR / "assets" / "hirelens_logo.png"
+    logo_path = APP_DIR / "assets" / "parkhi_logo.png"
     if logo_path.exists():
         st.image(Image.open(logo_path), width="stretch")
-    st.title("HireLens AI")
-    st.caption("AI-Powered Recruitment & Interview Intelligence")
+    st.title("Parkhi")
+    st.caption("Judge talent, not keywords.")
 
     selected_option = option_menu(
         "Talent Evaluation Suite",
