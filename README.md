@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="source_code/assets/parkhi_banner.png" alt="Parkhi" width="660" />
+  <img src="source_code/assets/3d/parkhi-3d-lockup.png" alt="Parkhi" width="660" />
 </p>
 
 <h1 align="center">Parkhi</h1>
@@ -78,7 +78,7 @@ parkhi/
     ├── requirements.txt      # Minimal modern dependencies (13 packages)
     ├── Dockerfile
     ├── packages.txt
-    └── assets/               # Parkhi Keystone logo, banner, icon & SVGs
+    └── assets/               # Parkhi Keystone 2D/3D logos, icons & SVGs
 ```
 
 ---
