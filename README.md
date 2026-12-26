@@ -102,8 +102,8 @@ pip install -r source_code\requirements.txt
 Copy-Item .env.example .env
 # Edit .env and paste your GEMINI_API_KEY
 
-# 5. Launch the app
-streamlit run source_code\app.py
+# 5. Launch locally (localhost-only to avoid exposing app on shared Wi-Fi)
+streamlit run source_code\app.py --server.address=localhost
 ```
 
 ### Docker
@@ -133,6 +133,8 @@ docker run -p 8080:8080 -e GEMINI_API_KEY="your_key_here" parkhi
 
 ## Security & Privacy Notes
 - **Free-Tier Data Usage:** Requests on the Gemini API Free Tier may be used by Google to improve models. Use Parkhi with synthetic/demo resumes for portfolios and campus demos—switch to a paid billing tier or local LLM before handling confidential candidate PII.
+- **No Secrets Sent to Browser:** API keys and SMTP credentials are **never** pre-filled in UI input boxes. For personal local use on a trusted machine, set `USE_ENV_KEY=1` (and optionally `USE_ENV_SMTP=1`) in `.env` and run with `--server.address=localhost`.
+- **Docker Safe:** `.dockerignore` excludes `**/.env` so local secrets are never copied into container images.
 - **No Secrets Committed:** `.env` is gitignored; API keys and SMTP credentials are never hardcoded.
 
 ---
