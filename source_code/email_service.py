@@ -20,7 +20,7 @@ def build_shortlist_html(candidate_name: str, role_title: str = "", custom_body:
   <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #222; background-color: #ffffff; padding: 16px; margin: 0; border-radius: 6px;">
     <p>Dear {safe_name},</p>
     <p>{body_text}</p>
-    <p>Best Regards,<br/><strong>HireLens AI</strong></p>
+    <p>Best Regards,<br/><strong>Parkhi</strong></p>
   </body>
 </html>
 """.strip()

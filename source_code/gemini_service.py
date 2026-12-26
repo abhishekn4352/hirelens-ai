@@ -94,7 +94,7 @@ def _with_retry(fn: Callable[[], Any], max_retries: int = 3, base_delay: float =
 
 
 class GeminiHRService:
-    """Unified wrapper around Gemini API for all HireLens AI modules."""
+    """Unified wrapper around Gemini API for all Parkhi modules."""
 
     def __init__(
         self,
