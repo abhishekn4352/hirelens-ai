@@ -78,7 +78,7 @@ parkhi/
     ├── requirements.txt      # Minimal modern dependencies (13 packages)
     ├── Dockerfile
     ├── packages.txt
-    └── assets/               # Parkhi logo & README banner
+    └── assets/               # Parkhi Keystone logo, banner, icon & SVGs
 ```
 
 ---
