@@ -177,25 +177,26 @@ with st.sidebar:
     )
 
     st.divider()
-    with st.expander("API & Model Settings", expanded=not bool(os.environ.get("GEMINI_API_KEY"))):
-        env_key = os.environ.get("GEMINI_API_KEY", "")
-        api_key = st.text_input(
+    use_env_key = os.environ.get("USE_ENV_KEY") == "1" and bool(os.environ.get("GEMINI_API_KEY"))
+    with st.expander("API & Model Settings", expanded=not use_env_key):
+        typed_key = st.text_input(
             "GEMINI_API_KEY",
-            value=env_key,
             type="password",
-            help="Loaded automatically from .env if present. Get a free key at aistudio.google.com/apikey",
+            help="Never pre-filled in browser for security. Set USE_ENV_KEY=1 in local .env only on a trusted laptop.",
         )
+        env_key = os.environ.get("GEMINI_API_KEY", "") if os.environ.get("USE_ENV_KEY") == "1" else ""
+        api_key = typed_key.strip() or env_key
         chat_model = st.text_input("Chat / Multimodal Model", value=os.environ.get("GEMINI_CHAT_MODEL", DEFAULT_CHAT_MODEL))
         embed_model = st.text_input("Embedding Model", value=os.environ.get("GEMINI_EMBED_MODEL", DEFAULT_EMBED_MODEL))
 
-        if env_key:
-            st.success("API key loaded from environment/.env")
-        elif api_key:
+        if typed_key.strip():
             st.info("Using API key entered in sidebar")
+        elif env_key:
+            st.success("Using server-side API key (hidden from browser)")
         else:
             st.warning("No API key set yet")
 
-    st.caption("Free tier tip: avoid uploading real confidential bank/candidate PII.")
+    st.caption("Privacy tip: avoid uploading real confidential candidate PII on free-tier APIs.")
 
     if st.button("Reset all", width="stretch"):
         st.session_state.clear()
@@ -466,16 +467,22 @@ def render_cv_ranking() -> None:
     st.subheader("Send Shortlist Emails (Preview & Confirm)")
     em_col1, em_col2 = st.columns(2)
     with em_col1:
-        smtp_email = st.text_input("Sender Gmail", value=os.environ.get("SMTP_EMAIL", ""))
+        typed_smtp_email = st.text_input(
+            "Sender Gmail",
+            help="Never pre-filled in browser for security.",
+        )
         email_subject = st.text_input("Email Subject", value="Congratulations! You have been shortlisted")
     with em_col2:
-        smtp_password = st.text_input(
+        typed_smtp_password = st.text_input(
             "Gmail App Password",
-            value=os.environ.get("SMTP_APP_PASSWORD", ""),
             type="password",
             help="Use a 16-character Gmail App Password, never your normal password.",
         )
         role_title = st.text_input("Role Title (optional)", value=st.session_state.get("jd_title", ""))
+
+    use_env_smtp = os.environ.get("USE_ENV_SMTP") == "1"
+    smtp_email = typed_smtp_email.strip() or (os.environ.get("SMTP_EMAIL", "") if use_env_smtp else "")
+    smtp_password = typed_smtp_password.strip() or (os.environ.get("SMTP_APP_PASSWORD", "") if use_env_smtp else "")
 
     valid_recipients = df[df["Email"].astype(str).str.contains("@", na=False)]
     if valid_recipients.empty:
@@ -499,7 +506,7 @@ def render_cv_ranking() -> None:
 
     if st.button("Send Selected Shortlist Emails"):
         if not smtp_email or not smtp_password:
-            st.error("Please enter Sender Gmail and Gmail App Password (or set them in `.env`).")
+            st.error("Please enter Sender Gmail and Gmail App Password above (never pre-filled for security).")
             return
         to_send = valid_recipients[valid_recipients["Email"].isin(selected_emails)]
         for _, row in to_send.iterrows():
